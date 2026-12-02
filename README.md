@@ -50,6 +50,7 @@ mvn test
 Com a aplicacao em execucao:
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - OpenAPI JSON: http://localhost:8080/v3/api-docs
+- 4Devs: https://www.4devs.com.br/gerador_de_cpf
 
 ## Endpoints principais
 
@@ -64,6 +65,8 @@ Com a aplicacao em execucao:
 | POST | `/transfers` | Transferir entre contas |
 
 ### Criar conta
+
+OBSERVAÇÃO:. O campo CPF possui validação, para inserir um CPF valido use um gerador de CPF. Recomendo o  https://www.4devs.com.br/gerador_de_cpf
 
 ```json
 {
