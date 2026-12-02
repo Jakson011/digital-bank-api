@@ -67,7 +67,7 @@ Com a aplicacao em execucao:
 ### Criar conta
 
 OBSERVAÇÃO:. O campo CPF possui validação, para inserir um CPF valido use um gerador de CPF. 
-Recomendo o  https://www.4devs.com.br/gerador_de_cpf
+Recomendo o https://www.4devs.com.br/gerador_de_cpf
 
 ```json
 {
