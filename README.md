@@ -114,4 +114,6 @@ O saque exige valor positivo e saldo suficiente. O saldo e o registro do saque s
 
 A notificacao atual e simulada, nao integra um provedor real de e-mail/SMS/push. A falha e registrada em log, mas nao ha retentativa persistente. Para uma solucao de producao, recomenda-se implementar Outbox Pattern, retentativas com backoff, idempotencia da requisicao de transferencia, metricas e testes de integracao de concorrencia com PostgreSQL/Testcontainers.
 
+Ainda poderia ser adicionando um melhoria na Padronização das operações,  
+
 O schema e atualizado por `spring.jpa.hibernate.ddl-auto=update` para simplificar o desafio. Em producao, prefira migrations versionadas (Flyway ou Liquibase).
