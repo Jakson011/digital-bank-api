@@ -39,8 +39,6 @@ public class TransferService {
             throw new TransferException("source and destination accounts must be different");
         }
 
-        // Bloqueia as duas contas em ordem deterministica para evitar
-        // atualizacoes concorrentes sobre os mesmos saldos.
         List<Wallet> wallets = walletRepository.findAllByWalletIdsForUpdate(
                 List.of(request.sender(), request.receiver())
         );
@@ -69,8 +67,6 @@ public class TransferService {
         sender.setBalance(sender.getBalance().subtract(request.value()));
         receiver.setBalance(receiver.getBalance().add(request.value()));
 
-        // As entidades estao gerenciadas pelo contexto JPA; dirty checking
-        // persiste os dois saldos no mesmo commit.
         Transfer transfer = new Transfer();
         transfer.setSender(sender);
         transfer.setReceiver(receiver);

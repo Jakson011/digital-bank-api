@@ -16,7 +16,6 @@ import com.bank.repository.TransferRepository;
 import com.bank.repository.WalletRepository;
 import com.bank.repository.WithdrawalRepository;
 import com.bank.repository.dto.StatementView;
-import org.hibernate.StaleStateException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,7 +26,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -586,49 +584,66 @@ class WalletServiceTest {
     }
 
     @Test
-    void shouldReturnStatementsWithDepositType() {
-        var view = createStatementView("deposit");
-
-        shouldReturnStatement(view, StatementOperation.CREDIT);
-    }
-
-    @Test
-    void shouldReturnStatementsWithWithdrawalType() {
-        var view = createStatementView("withdrawal");
-
-        shouldReturnStatement(view, StatementOperation.DEBIT);
-    }
-
-    @Test
     void shouldReturnStatementsWithTransferSentType() {
-        var view = createStatementView("transfer");
+
+        var view = createStatementView("TRANSFER");
 
         when(view.getWalletSender())
-                .thenReturn(wallet.getWalletId().toString());
+                .thenReturn(wallet.getWalletId());
 
-        when(view.getWalletReceiver())
-                .thenReturn(UUID.randomUUID().toString());
+        when(view.getWalletReceiverName())
+                .thenReturn("Carteira destinatária");
+
+        when(view.getWalletSenderName())
+                .thenReturn("Carteira de origem");
 
         shouldReturnStatement(view, StatementOperation.DEBIT);
     }
 
     @Test
     void shouldReturnStatementsWithTransferReceivedType() {
-        var view = createStatementView("transfer");
+
+        var view = createStatementView("TRANSFER");
 
         when(view.getWalletSender())
-                .thenReturn(UUID.randomUUID().toString());
+                .thenReturn(UUID.randomUUID());
 
         when(view.getWalletReceiver())
-                .thenReturn(wallet.getWalletId().toString());
+                .thenReturn(wallet.getWalletId());
+
+        when(view.getWalletReceiverName())
+                .thenReturn("Carteira destinatária");
+
+        when(view.getWalletSenderName())
+                .thenReturn("Carteira de origem");
 
         shouldReturnStatement(view, StatementOperation.CREDIT);
     }
 
+    @Test
+    void shouldReturnStatementsWithDepositType() {
+
+        var view = createStatementView("DEPOSIT");
+
+        shouldReturnStatement(view, StatementOperation.CREDIT);
+    }
+
+    @Test
+    void shouldReturnStatementsWithWithdrawalType() {
+
+        var view = createStatementView("WITHDRAWAL");
+
+        shouldReturnStatement(view, StatementOperation.DEBIT);
+    }
+
     private StatementView createStatementView(String type) {
+
         var view = mock(StatementView.class);
 
         when(view.getType()).thenReturn(type);
+        when(view.getStatementId()).thenReturn(UUID.randomUUID());
+        when(view.getStatementValue()).thenReturn(BigDecimal.valueOf(100));
+        when(view.getStatementDateTime()).thenReturn(LocalDateTime.now());
 
         return view;
     }
@@ -637,6 +652,7 @@ class WalletServiceTest {
             StatementView view,
             StatementOperation expectedOperation
     ) {
+
         when(walletRepository.findById(wallet.getWalletId()))
                 .thenReturn(Optional.of(wallet));
 
@@ -651,6 +667,7 @@ class WalletServiceTest {
 
         assertNotNull(response);
         assertEquals(1, response.statementItemDtos().size());
+
         assertEquals(
                 expectedOperation,
                 response.statementItemDtos().get(0).operation()

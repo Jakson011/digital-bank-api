@@ -1,11 +1,6 @@
 package com.bank.controller;
 
-import com.bank.controller.dto.CreateWalletDto;
-import com.bank.controller.dto.DepositMoneyDto;
-import com.bank.controller.dto.StatementDto;
-import com.bank.controller.dto.WalletDto;
-import com.bank.controller.dto.WithdrawMoneyDto;
-import com.bank.controller.dto.WithdrawalResponseDto;
+import com.bank.controller.dto.*;
 import com.bank.service.WalletService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;

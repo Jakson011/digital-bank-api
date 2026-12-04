@@ -25,12 +25,35 @@ public class Withdrawal {
     @Column(name = "withdrawal_date_time", nullable = false)
     private LocalDateTime withdrawalDateTime;
 
-    public UUID getWithdrawalId() { return withdrawalId; }
-    public void setWithdrawalId(UUID withdrawalId) { this.withdrawalId = withdrawalId; }
-    public Wallet getWallet() { return wallet; }
-    public void setWallet(Wallet wallet) { this.wallet = wallet; }
-    public BigDecimal getWithdrawalValue() { return withdrawalValue; }
-    public void setWithdrawalValue(BigDecimal withdrawalValue) { this.withdrawalValue = withdrawalValue; }
-    public LocalDateTime getWithdrawalDateTime() { return withdrawalDateTime; }
-    public void setWithdrawalDateTime(LocalDateTime withdrawalDateTime) { this.withdrawalDateTime = withdrawalDateTime; }
+    public UUID getWithdrawalId() {
+        return withdrawalId;
+    }
+
+    public void setWithdrawalId(UUID withdrawalId) {
+        this.withdrawalId = withdrawalId;
+    }
+
+    public Wallet getWallet() {
+        return wallet;
+    }
+
+    public void setWallet(Wallet wallet) {
+        this.wallet = wallet;
+    }
+
+    public BigDecimal getWithdrawalValue() {
+        return withdrawalValue;
+    }
+
+    public void setWithdrawalValue(BigDecimal withdrawalValue) {
+        this.withdrawalValue = withdrawalValue;
+    }
+
+    public LocalDateTime getWithdrawalDateTime() {
+        return withdrawalDateTime;
+    }
+
+    public void setWithdrawalDateTime(LocalDateTime withdrawalDateTime) {
+        this.withdrawalDateTime = withdrawalDateTime;
+    }
 }

@@ -10,13 +10,11 @@ import com.bank.exception.WalletDataAlreadyExistsException;
 import com.bank.exception.WalletNotFoundException;
 import com.bank.exception.WithdrawalException;
 import com.bank.repository.DepositRepository;
-import com.bank.repository.WalletRepository;
 import com.bank.repository.TransferRepository;
+import com.bank.repository.WalletRepository;
 import com.bank.repository.WithdrawalRepository;
 import com.bank.repository.dto.StatementView;
-import org.hibernate.StaleStateException;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -166,7 +164,7 @@ public class WalletService {
         var wallet = walletRepository.findById(walletId)
                 .orElseThrow(() -> new WalletNotFoundException("there is no wallet with this id"));
 
-        var pageRequest = PageRequest.of(page, pageSize,  Sort.by(Sort.Direction.DESC, "statement_date_time"));
+        var pageRequest = PageRequest.of(page, pageSize);
 
         var statements = walletRepository.findStatement(walletId, pageRequest)
                 .map(view -> mapToDto(walletId, view));
@@ -183,71 +181,87 @@ public class WalletService {
 
     private StatementItemDto mapToDto(UUID walletId, StatementView view) {
 
-        if (view.getType().equalsIgnoreCase("deposit")) {
-            return mapToDeposit(view);
-        }
-        if (view.getType().equalsIgnoreCase("withdrawal")) {
-            return mapToWithdrawal(view);
-        }
-        if (view.getType().equalsIgnoreCase("transfer")
-                && view.getWalletSender().equalsIgnoreCase(walletId.toString())) {
+        return switch (view.getType().toUpperCase()) {
 
-            return mapWhenTransferSent(walletId, view);
-        }
+            case "DEPOSIT" -> mapToDeposit(view);
 
-        if (view.getType().equalsIgnoreCase("transfer")
-                && view.getWalletReceiver().equalsIgnoreCase(walletId.toString())) {
+            case "WITHDRAWAL" -> mapToWithdrawal(view);
 
-            return mapWhenTransferReceived(walletId, view);
-        }
+            case "TRANSFER" -> {
+                if (walletId.equals(view.getWalletSender())) {
+                    yield mapWhenTransferSent(view);
+                }
 
-        throw new StaleStateException("Invalid type" + view.getType());
+                if (walletId.equals(view.getWalletReceiver())) {
+                    yield mapWhenTransferReceived(view);
+                }
 
+                throw new IllegalStateException(
+                        "Transfer does not belong to wallet " + walletId
+                );
+            }
+
+            default -> throw new IllegalStateException(
+                    "Invalid statement type: " + view.getType()
+            );
+        };
     }
 
-    private StatementItemDto mapWhenTransferReceived(UUID walletId, StatementView view) {
+    private StatementItemDto mapWhenTransferReceived(StatementView view) {
+
         return new StatementItemDto(
                 view.getStatementId(),
                 view.getType(),
-                "money received from " + view.getWalletSender(),
+                "Transferência recebida",
                 view.getStatementValue(),
+                view.getWalletSenderName(),
+                view.getWalletReceiverName(),
                 view.getStatementDateTime(),
                 StatementOperation.CREDIT
         );
     }
 
-    private StatementItemDto mapWhenTransferSent(UUID walletId, StatementView view) {
+    private StatementItemDto mapWhenTransferSent(StatementView view) {
+
         return new StatementItemDto(
                 view.getStatementId(),
                 view.getType(),
-                "money sent to" + view.getWalletReceiver(),
+                "Transferência enviada",
                 view.getStatementValue(),
+                view.getWalletReceiverName(),
+                view.getWalletSenderName(),
                 view.getStatementDateTime(),
                 StatementOperation.DEBIT
         );
     }
 
+    private StatementItemDto mapToDeposit(StatementView view) {
+
+        return new StatementItemDto(
+                view.getStatementId(),
+                view.getType(),
+                "Depósito em conta",
+                view.getStatementValue(),
+                null,
+                null,
+                view.getStatementDateTime(),
+                StatementOperation.CREDIT
+        );
+    }
 
     private StatementItemDto mapToWithdrawal(StatementView view) {
+
         return new StatementItemDto(
                 view.getStatementId(),
                 view.getType(),
-                "money withdrawal",
+                "Saque em conta",
                 view.getStatementValue(),
+                null,
+                null,
                 view.getStatementDateTime(),
                 StatementOperation.DEBIT
         );
     }
 
-    private StatementItemDto mapToDeposit(StatementView view){
-        return new StatementItemDto(
-                view.getStatementId(),
-                view.getType(),
-                "money deposit",
-                view.getStatementValue(),
-                view.getStatementDateTime(),
-                StatementOperation.CREDIT
 
-        );
-    }
 }

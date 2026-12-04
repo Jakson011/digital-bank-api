@@ -2,12 +2,17 @@ package com.bank.repository.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public interface StatementView {
-    String getStatementId();
+    UUID getStatementId();
     String getType();
     BigDecimal getStatementValue();
-    String getWalletReceiver();
-    String getWalletSender();
+    UUID getWalletReceiver();
+    UUID getWalletSender();
+    String getWalletReceiverName();
+    String getWalletSenderName();
     LocalDateTime getStatementDateTime();
+
+
 }

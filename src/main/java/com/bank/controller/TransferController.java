@@ -1,7 +1,6 @@
 package com.bank.controller;
 
 import com.bank.controller.dto.TransferMoneyDto;
-import com.bank.entity.Transfer;
 import com.bank.service.TransferService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -9,6 +8,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.net.URI;
 
 @RestController
 @RequestMapping(path = "/transfers")
@@ -25,7 +26,9 @@ public class TransferController {
 
         transferService.transferMoney(transferMoneyDto);
 
-        return ResponseEntity.ok().build();
+        return ResponseEntity.created(URI.create("/wallets/")).build();
+
+//        return ResponseEntity.created().build();
     }
 
 }
