@@ -120,4 +120,6 @@ A notificacao atual e simulada, nao integra um provedor real de e-mail/SMS/push.
 
 Ainda poderia ser adicionando melhorias na Padronização das operações e no retorno das respostas HTTP,  
 
+Testes de integração: Existem testes unitários para transferência, saque deposito, mas ainda faltam testes que validem o comportamento real do banco de dados.
+
 O schema e atualizado por `spring.jpa.hibernate.ddl-auto=update` para simplificar o teste, em casos de produção poderia ser usadas migrations versionadas (Flyway ou Liquibase).
