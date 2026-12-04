@@ -71,7 +71,7 @@ Recomendo o https://www.4devs.com.br/gerador_de_cpf
 
 ```json
 {
-  "cpf": "52998224725",
+  "cpf": "159.616.490-59",
   "email": "cliente@example.com",
   "name": "Cliente Exemplo",
   "initialBalance": 1000.00
