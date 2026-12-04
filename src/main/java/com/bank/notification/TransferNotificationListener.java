@@ -18,10 +18,6 @@ public class TransferNotificationListener {
         this.notificationService = notificationService;
     }
 
-    /**
-     * A notificacao so e iniciada depois do commit da transferencia.
-     * A falha do canal de notificacao nao desfaz a movimentacao financeira.
-     */
     @Async
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void onTransferCompleted(TransferCompletedEvent event) {
@@ -30,7 +26,7 @@ public class TransferNotificationListener {
         } catch (Exception exception) {
             // Simulacao: registra a falha. Retentativas persistentes exigiriam
             // outbox ou fila com politica de retry.
-            log.error("Falha ao notificar transferencia {}", event.transferId(), exception);
+            log.error("Failed to notify of transfer {}", event.transferId(), exception);
         }
     }
 }
