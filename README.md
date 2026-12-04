@@ -110,7 +110,7 @@ O saque exige valor positivo e saldo suficiente. O saldo e o registro do saque s
 - Bloqueio pessimista da conta (`PESSIMISTIC_WRITE`) durante o saque para impedir que saques concorrentes consumam o mesmo saldo.
 - Bloqueio pessimista das duas contas durante a transferencia (`PESSIMISTIC_WRITE`), buscando os registros em ordem de ID para reduzir risco de deadlock entre transferencias em sentidos opostos.
 - `@Version` permanece na entidade `Wallet` como protecao adicional de concorrencia otimista.
-- Notificacao simulada por log, disparada de forma assincrona somente apos o commit (`@TransactionalEventListener(AFTER_COMMIT)` + `@Async`). A falha da notificacao nao desfaz a transferencia.
+- Notificacao simulada por log, disparada de forma assincrona somente apos o commit (`@TransactionalEventListener(AFTER_COMMIT)` + `@Async`). A falha da notificacao nao desfaz a transferencia. Na implementação atual, utilizei o LoggingNotificationService. Portanto, as notificações aparecem no console (logs) da aplicação.
 - Extrato paginado com consulta SQL nativa.
 - H2 isolado no perfil de testes; PostgreSQL e utilizado na execucao local.
 
