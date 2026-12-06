@@ -29,6 +29,12 @@ docker compose -f docker/docker-compose.yml up -d
 mvn spring-boot:run
 ```
 
+```abra a pasta do docker no terminal
+ docker compose down -v
+ docker compose up
+ em seguida build o projeto
+```
+
 Configuracoes padrao do banco local:
 - Database: `digital_bank`
 - Usuario: `postgres`
