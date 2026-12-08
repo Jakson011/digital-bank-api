@@ -29,6 +29,8 @@ docker compose -f docker/docker-compose.yml up -d
 mvn spring-boot:run
 ```
 
+ou
+
 ```abra a pasta do docker no terminal
  docker compose down -v
  docker compose up
